@@ -66,3 +66,4 @@ end
 set -gx EDITOR nvim
 source ~/.config/fish/auto-Hypr.fish
 fnm env --use-on-cd --shell fish | source
+zoxide init fish | source
