@@ -16,7 +16,9 @@ Development happens on an Arch-based Linux environment (CachyOS) using Neovim (L
 **Before your first tool call in a task, decide if a skill matches. If yes, load it first — never do the work, then load the skill.**
 
 - editing any file (code, config, docs) → `coding-comments`
+- scaffolding a new project, adding a feature module, or structuring backend/frontend code → `coding-structure`
 - any dependency, workspace, `bun run`, or script command → `package-management`
+- adding or modifying env vars or env files → `env-files`
 - any changelog / release-notes file → `changelogs-rules`
 - any commit suggestion, `git commit`, or `git push` → `commit-messages`
 - any one-time output before writing a file → `output-files`
