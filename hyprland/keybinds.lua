@@ -32,3 +32,36 @@ for i = 1, 10 do
 		hl.dispatch(hl.dsp.window.move({ workspace = workspace_in_group(i), follow = false }))
 	end)
 end
+
+-- HACK: Lua has no catchall, so interrupt every Super combo before Super release reopens overview
+do
+	local function interrupt()
+		hl.dispatch(hl.dsp.global("quickshell:searchToggleReleaseInterrupt"))
+	end
+
+	-- NOTE: 133/134 = Super_L/Super_R; keep bare Super tap working
+	for code = 9, 255 do
+		if code ~= 133 and code ~= 134 then
+			hl.bind("SUPER + code:" .. code, interrupt, { ignore_mods = true, non_consuming = true })
+		end
+	end
+
+	-- NOTE: plain SUPER interrupt misses mouse/scroll combos with extra modifiers
+	for _, mod in ipairs({
+		"SUPER",
+		"SHIFT + SUPER",
+		"ALT + SUPER",
+		"CTRL + SUPER",
+		"SHIFT + ALT + SUPER",
+		"CTRL + SHIFT + SUPER",
+		"CTRL + ALT + SUPER",
+		"CTRL + SHIFT + ALT + SUPER",
+	}) do
+		for _, mouse in ipairs({
+			"mouse:272", "mouse:273", "mouse:274", "mouse:275", "mouse:276", "mouse:277",
+			"mouse_up", "mouse_down",
+		}) do
+			hl.bind(mod .. " + " .. mouse, interrupt, { non_consuming = true })
+		end
+	end
+end
