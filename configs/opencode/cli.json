@@ -3,19 +3,14 @@
   "theme": {
     "name": "system"
   },
-  "diffs": {
-    "wrap": "word"
-  },
-  "session": {
-    "sidebar": "auto",
-    "scrollbar": false,
-    "thinking": "show"
-  },
   "animations": true,
   "attention": {
-    "enabled": true,
-    "volume": 1,
-    "notifications": false,
-    "sound": true
+    "notifications": true,
+    "sound": true,
+    "volume": 1
+  },
+  "session": {
+    "thinking": "show",
+    "verbosity": "high"
   }
 }
