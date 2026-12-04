@@ -23,6 +23,7 @@ Suggest a commit message at the END OF EACH TASK (one logical change) — not on
 - Keep the summary short and imperative (e.g. `feat: add fuzzy finder to config`).
 - Format: commit message on its own line, then one `-` bullet per changed file
   path (no `git add` prefix); lists only files changed in that step.
+- Output raw markdown — do NOT wrap the suggestion in a code fence.
 - Do not run `git commit`. Ask the user whether they want to commit themselves
   or have you run it.
 - One task = one logical change = one commit. If a session completed several
