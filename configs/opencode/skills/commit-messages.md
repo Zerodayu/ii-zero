@@ -1,6 +1,6 @@
 ---
 name: Commit Message Suggestions
-description: Commit message suggestion format and per-step table. Load when about to suggest a commit at the end of a step.
+description: Commit message suggestion format and per-step list. Load when about to suggest a commit at the end of a step.
 ---
 
 # Commit Message Suggestions
@@ -8,10 +8,10 @@ description: Commit message suggestion format and per-step table. Load when abou
 Suggest a commit message at the END OF EACH TASK (one logical change) — not once per session.
 
 - After every completed step (each distinct change: a feature added, a file edited,
-  a bug fixed, a refactor), immediately output ONE suggestion table covering only
+  a bug fixed, a refactor), immediately output ONE suggestion list covering only
   the files that step changed.
-- If a task spans multiple steps, output one table per step. Never collapse them
-  into a single table at the end.
+- If a task spans multiple steps, output one list per step. Never collapse them
+  into a single list at the end.
 - Prefix the message with one of: `update:`, `new:`, `add:`, `feat:`, `fix:`,
   `refactor:` — pick the one that best fits that step.
   - `feat:` — new feature or functionality
@@ -21,18 +21,18 @@ Suggest a commit message at the END OF EACH TASK (one logical change) — not on
   - `add:` — adding content to existing files (docs, tests, comments)
   - `refactor:` — restructuring code without changing behavior
 - Keep the summary short and imperative (e.g. `feat: add fuzzy finder to config`).
-- "Files to add" lists only the file paths changed in that step (no `git add` prefix).
-  When a message covers several files, repeat the message on one row per file so the
-  table stays valid.
+- Format: commit message on its own line, then one `-` bullet per changed file
+  path (no `git add` prefix); lists only files changed in that step.
 - Do not run `git commit`. Ask the user whether they want to commit themselves
   or have you run it.
 - One task = one logical change = one commit. If a session completed several
-  unrelated tasks, output a separate table per task — never combine them into a
+  unrelated tasks, output a separate list per task — never combine them into a
   single commit, even if they touched the same files. Small, single-purpose
   commits are easier to review and revert than one large commit covering
   several tasks.
 
-| Commit message | Files to add                 |
-| -------------- | ---------------------------- |
-| `update: ...`  | `configs/opencode/AGENTS.md` |
-| `feat: ...`    | `src/foo.ts`                 |
+```
+update: sample commit view
+- file 1
+- file 2
+```

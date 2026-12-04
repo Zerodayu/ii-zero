@@ -7,7 +7,7 @@ Development happens on an Arch-based Linux environment (CachyOS) using Neovim (L
 - Runtime & package manager: **Bun only**. Never generate `npm`, `npx`, `node`, `yarn`, or `pnpm` commands unless there is truly no Bun equivalent.
 - Prefer Bun-native APIs and modern TypeScript syntax.
 - Assume a Linux shell (Arch/CachyOS) for all commands and examples.
-- Never run `git commit` or `git push` without first loading the `commit-messages` skill, showing the per-step table, and getting explicit approval.
+- Never run `git commit` or `git push` without first loading the `commit-messages` skill, showing the per-step commit list, and getting explicit approval.
 - Commit scope: one commit per distinct task or change — never merge unrelated tasks into a single commit. If a session completed multiple unrelated tasks, propose separate commits, one per task, even when the same files were touched.
 - Project docs are one system: `AGENTS.md` (index), `SYSTEM-DESIGN.md`, `ROADMAP.md` and `.agents/skills/<project>-<id>/SKILL.md`. A rule has exactly one home — never duplicate it, move it when it belongs elsewhere, and keep all of them in sync.
 
