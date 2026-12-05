@@ -1,5 +1,5 @@
 #!/bin/bash
-# matugen-patch.sh - Patches matugen config with custom nvim template
+# matugen-patch.sh - Patches matugen config with custom nvim + vencord templates
 
 set -euo pipefail
 
@@ -30,6 +30,22 @@ if ! grep -q "\[templates.neovim\]" "$CONFIG" 2>/dev/null; then
   echo "Config patched."
 else
   echo "Config already patched, skipping."
+fi
+
+# NOTE: renders this repo's vencord theme as a local matugen-generated Vencord theme
+VENCORD_TEMPLATE="$(cd "$SCRIPT_DIR/../vencord-themes" && pwd)/vencord.theme.css"
+VENCORD_ENTRY="
+# my templates
+[templates.vencord]
+input_path = '$VENCORD_TEMPLATE'
+output_path = '~/.config/Vencord/themes/vencord.theme.css'"
+
+if ! grep -q "\[templates.vencord\]" "$CONFIG" 2>/dev/null; then
+  mkdir -p "$HOME/.config/Vencord/themes"
+  echo "$VENCORD_ENTRY" >>"$CONFIG"
+  echo "Vencord template added."
+else
+  echo "Vencord template already patched, skipping."
 fi
 
 echo "Done."

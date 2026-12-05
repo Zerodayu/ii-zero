@@ -38,7 +38,7 @@ body {
     --subtle-top-bar-title: off; /* off: default, on: hide the icon and use subtle text color (like old discord) */
 
     /* window controls */
-    --custom-window-controls: off; /* off: default window controls, on: custom window controls */
+    --custom-window-controls: on; /* off: default window controls, on: custom window controls */
     --window-control-size: 14px; /* size of custom window controls */
 
     /* dms button options */
@@ -72,35 +72,35 @@ body {
     --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
 }
 
-/* dark color options (default) */
+/* NOTE: colors are matugen-generated; output rendered to ~/.config/Vencord/themes/vencord.theme.css, do not hand-edit output */
+/* matugen scheme (dark/light) follows your system; no prefers-color-scheme block */
 :root {
-    color-scheme: dark;
     --colors: on; /* off: discord default colors, on: midnight custom colors */
 
     /* text colors */
     --text-0: var(--bg-4); /* text on colored elements */
-    --text-1: hsl(220, 45%, 95%); /* other normally white text */
-    --text-2: hsl(220, 25%, 70%); /* headings and important text */
-    --text-3: hsl(220, 20%, 60%); /* normal text */
-    --text-4: hsl(220, 15%, 40%); /* icon buttons and channels */
-    --text-5: hsl(220, 15%, 25%); /* muted channels/chats and timestamps */
+    --text-1: {{colors.on_surface.default.hex}}; /* other normally white text */
+    --text-2: {{colors.on_surface.default.hex}}; /* headings and important text */
+    --text-3: {{colors.on_surface_variant.default.hex}}; /* normal text */
+    --text-4: {{colors.outline.default.hex}}; /* icon buttons and channels */
+    --text-5: {{colors.outline_variant.default.hex}}; /* muted channels/chats and timestamps */
 
     /* background and dark colors */
-    --bg-1: hsla(220, 15%, 20%, 1); /* dark buttons when clicked */
-    --bg-2: hsla(220, 15%, 16%, 1); /* dark buttons */
-    --bg-3: hsla(220, 15%, 13%, 1); /* spacing, secondary elements */
-    --bg-4: hsla(220, 15%, 10%, 1); /* main background color */
-    --hover: hsla(221, 19%, 40%, 0.1); /* channels and buttons when hovered */
-    --active: hsla(220, 19%, 40%, 0.2); /* channels and buttons when clicked or selected */
-    --active-2: hsla(220, 19%, 40%, 0.3); /* extra state for transparent buttons */
-    --message-hover: hsla(220, 0%, 0%, 0.1); /* messages when hovered */
+    --bg-1: {{colors.surface_container_highest.default.hex}}; /* dark buttons when clicked */
+    --bg-2: {{colors.surface_container_high.default.hex}}; /* dark buttons */
+    --bg-3: {{colors.surface_container.default.hex}}; /* spacing, secondary elements */
+    --bg-4: {{colors.surface.default.hex}}; /* main background color */
+    --hover: color-mix(in srgb, {{colors.on_surface.default.hex}} 10%, transparent); /* channels and buttons when hovered */
+    --active: color-mix(in srgb, {{colors.on_surface.default.hex}} 20%, transparent); /* channels and buttons when clicked or selected */
+    --active-2: color-mix(in srgb, {{colors.on_surface.default.hex}} 30%, transparent); /* extra state for transparent buttons */
+    --message-hover: color-mix(in srgb, {{colors.on_surface.default.hex}} 10%, transparent); /* messages when hovered */
 
     /* accent colors */
-    --accent-1: var(--blue-1); /* links and other accent text */
-    --accent-2: var(--blue-2); /* small accent elements */
-    --accent-3: var(--blue-3); /* accent buttons */
-    --accent-4: var(--blue-4); /* accent buttons when hovered */
-    --accent-5: var(--blue-5); /* accent buttons when clicked */
+    --accent-1: {{colors.primary.default.hex}}; /* links and other accent text */
+    --accent-2: {{colors.primary.default.hex}}; /* small accent elements */
+    --accent-3: {{colors.primary.default.hex}}; /* accent buttons */
+    --accent-4: {{colors.inverse_primary.default.hex}}; /* accent buttons when hovered */
+    --accent-5: {{colors.primary_container.default.hex}}; /* accent buttons when clicked */
     --accent-new: var(--accent-2); /* stuff that's normally red like mute/deafen buttons */
     --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent); /* background of messages that mention you */
     --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent); /* background of messages that mention you when hovered */
@@ -150,42 +150,4 @@ body {
     --purple-3: oklch(65% 0.11 310);
     --purple-4: oklch(60% 0.11 310);
     --purple-5: oklch(55% 0.11 310);
-}
-
-/* light color options */
-@media (prefers-color-scheme: light) {
-    :root {
-        color-scheme: light;
-
-        /* text colors */
-        --text-0: var(--text-1);
-        --text-1: hsl(220, 15%, 5%);
-        --text-2: hsl(220, 15%, 10%);
-        --text-3: hsl(220, 15%, 20%);
-        --text-4: hsl(220, 15%, 40%);
-        --text-5: hsl(220, 20%, 60%);
-
-        /* background and light colors */
-        --bg-1: hsla(220, 30%, 81%, 1);
-        --bg-2: hsla(220, 30%, 84%, 1);
-        --bg-3: hsla(220, 30%, 87%, 1);
-        --bg-4: hsla(220, 30%, 90%, 1);
-        --hover: hsla(220, 30%, 50%, 0.1);
-        --active: hsla(220, 30%, 50%, 0.2);
-        --active-2: hsla(220, 30%, 50%, 0.3);
-        --message-hover: var(--hover);
-
-        /* accent colors */
-        --accent-1: var(--blue-3);
-        --accent-new: var(--accent-3);
-        --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 80%) 40%, transparent);
-        --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent);
-
-        /* status indicator colors */
-        --online: var(--green-3);
-        --dnd: var(--red-3);
-        --idle: var(--yellow-3);
-        --streaming: var(--purple-3);
-        --offline: var(--text-5);
-    }
 }
