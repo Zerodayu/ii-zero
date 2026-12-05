@@ -16,7 +16,7 @@
 
 body {
     /* font options */
-    --font: 'figtree'; /* change to '' for default discord font */
+    --font: ''; /* change to '' for default discord font */
     --code-font: ''; /* change to '' for default discord font */
     font-weight: 400; /* normal text font weight. DOES NOT AFFECT BOLD TEXT */
 
@@ -69,7 +69,7 @@ body {
     --chatbar-height: 47px; /* height of the chatbar (56px by default, 47px to align with user panel, 56px recommended for separated) */
 
     /* other options */
-    --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
+    --small-user-panel: off; /* off: default user panel, on: smaller user panel like in old discord */
 }
 
 /* NOTE: colors are matugen-generated; output rendered to ~/.config/Vencord/themes/vencord.theme.css, do not hand-edit output */
